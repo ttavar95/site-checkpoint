@@ -1204,10 +1204,10 @@
   </div>
 
   <script>
-    const FIXED_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbw4ny_n7r7XS86sESS1NQhd6XPZWLKJ84u7txbN6wuEKXpLdkJG4wmIcw3LlTsp_6Lw/exec';
+    const FIXED_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbwtmdE5IKSiFcg8_6XT0QOIlvNO0uXJonV6vzIy836YhNT4DSJeJ_KEzIE8L37RKakX/exec';
     const ADMIN_PASSWORD = 'Tech2028#.28';
-    const STORAGE_KEY = 'checkpoint_projects_v3';
-    const URL_STORAGE_KEY = 'checkpoint_sheets_url_v3';
+    const STORAGE_KEY = 'checkpoint_projects_v4';
+    const URL_STORAGE_KEY = 'checkpoint_sheets_url_v4';
 
     const DOCERIA_FEATURED_PROJECT = {
       id: 'doce-amor-featured',
@@ -1224,7 +1224,8 @@
     let currentFilter = 'todos';
 
     function getSheetsUrl() {
-      return localStorage.getItem(URL_STORAGE_KEY) || FIXED_SHEETS_URL;
+      const saved = (localStorage.getItem(URL_STORAGE_KEY) || '').trim();
+      return saved || FIXED_SHEETS_URL;
     }
 
     function ensureDoceriaPresent(list) {
@@ -1248,21 +1249,23 @@
       const statusEl = document.getElementById('sync-status-text');
       const url = getSheetsUrl();
       try {
-        statusEl.textContent = '↻ Sincronizando com Google Sheets...';
-        const res = await fetch(`${url}?t=${Date.now()}`, { method: 'GET', redirect: 'follow' });
+        if (statusEl) statusEl.textContent = '↻ Sincronizando com Google Sheets...';
+        const separator = url.includes('?') ? '&' : '?';
+        const res = await fetch(`${url}${separator}t=${Date.now()}`, { method: 'GET', redirect: 'follow' });
         const data = await res.json();
         if (data && Array.isArray(data.projects) && data.projects.length > 0) {
           projects = ensureDoceriaPresent(data.projects);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+          if (statusEl) statusEl.textContent = '● Sincronizado com Banco de Dados na Nuvem';
         } else {
           const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
           projects = ensureDoceriaPresent(cached);
+          if (statusEl) statusEl.textContent = '● Sincronizado com Banco de Dados na Nuvem';
         }
-        statusEl.textContent = '● Sincronizado com Banco de Dados na Nuvem';
       } catch (err) {
         const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
         projects = ensureDoceriaPresent(cached);
-        statusEl.textContent = '● Modo Local Ativo (Aguardando Conexão)';
+        if (statusEl) statusEl.textContent = '● Modo Local Ativo (Aguardando Conexão)';
       }
       renderProjects();
       renderAdminList();
@@ -1271,18 +1274,21 @@
     async function syncToGoogleSheets() {
       const statusEl = document.getElementById('sync-status-text');
       const url = getSheetsUrl();
+      projects = ensureDoceriaPresent(projects);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
       try {
-        statusEl.textContent = '↻ Salvando na nuvem (PC + Mobile)...';
-        await fetch(url, {
+        if (statusEl) statusEl.textContent = '↻ Salvando na nuvem (PC + Mobile)...';
+        const res = await fetch(url, {
           method: 'POST',
           redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ projects })
         });
-        statusEl.textContent = '● Atualizado na Nuvem (PC e Mobile Sincronizados)';
+        const data = await res.json();
+        if (data && data.ok === false) throw new Error(data.error || 'Falha ao salvar');
+        if (statusEl) statusEl.textContent = '● Atualizado na Nuvem (PC e Mobile Sincronizados)';
       } catch (err) {
-        statusEl.textContent = '● Salvo localmente (Verifique permissão do Apps Script)';
+        if (statusEl) statusEl.textContent = '● Salvo localmente (Verifique permissão do Apps Script)';
       }
     }
 
