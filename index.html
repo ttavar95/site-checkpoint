@@ -54,6 +54,13 @@
             scanline: {
               '0%': { transform: 'translateY(-100%)' },
               '100%': { transform: 'translateY(1000%)' }
+            },
+            wave: {
+              '0%, 100%': { transform: 'rotate(0deg)' },
+              '20%': { transform: 'rotate(-22deg)' },
+              '40%': { transform: 'rotate(14deg)' },
+              '60%': { transform: 'rotate(-18deg)' },
+              '80%': { transform: 'rotate(10deg)' }
             }
           }
         }
@@ -159,34 +166,84 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
       <nav class="glass-navy rounded-2xl px-5 py-3 flex items-center justify-between shadow-2xl">
         
-        <!-- MARCA CHECKPOINT: Logo Customizado EM CIMA do Nome -->
-        <a href="#inicio" class="group flex flex-col items-center justify-center focus:outline-none">
-          <div class="relative w-10 h-10 flex items-center justify-center mb-0.5 transition-transform duration-300 group-hover:scale-110">
-            <div class="absolute inset-0 bg-cyan-400/20 rounded-full blur-md group-hover:bg-cyan-400/40 transition-all"></div>
-            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-9 h-9 relative z-10 drop-shadow-[0_0_8px_rgba(0,240,255,0.8)]">
-              <path d="M32 4L56 18V46L32 60L8 46V18L32 4Z" stroke="url(#cp_grad_1)" stroke-width="2.5" fill="#081226" fill-opacity="0.85"/>
-              <path d="M32 11L49 21V43L32 53L15 43V21L32 11Z" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 2"/>
-              <path d="M24 20V45" stroke="#00F0FF" stroke-width="3" stroke-linecap="round"/>
-              <path d="M24 21H42L37 28.5L42 36H24" fill="url(#cp_grad_2)" stroke="#00F0FF" stroke-width="2" stroke-linejoin="round"/>
-              <circle cx="24" cy="45" r="3" fill="#050B18" stroke="#00F0FF" stroke-width="2"/>
-              <circle cx="42" cy="21" r="2" fill="#FFFFFF"/>
-              <defs>
-                <linearGradient id="cp_grad_1" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#00F0FF"/>
-                  <stop offset="0.5" stop-color="#38BDF8"/>
-                  <stop offset="1" stop-color="#8B5CF6"/>
-                </linearGradient>
-                <linearGradient id="cp_grad_2" x1="24" y1="21" x2="42" y2="36" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#00F0FF" stop-opacity="0.55"/>
-                  <stop offset="1" stop-color="#8B5CF6" stop-opacity="0.25"/>
-                </linearGradient>
-              </defs>
+        <!-- MARCA CHECKPOINT + ROBOZINHO DANDO TCHAU AO LADO -->
+        <div class="flex items-center gap-2.5 sm:gap-3.5">
+          <a href="#inicio" class="group flex flex-col items-center justify-center focus:outline-none">
+            <div class="relative w-10 h-10 flex items-center justify-center mb-0.5 transition-transform duration-300 group-hover:scale-110">
+              <div class="absolute inset-0 bg-cyan-400/20 rounded-full blur-md group-hover:bg-cyan-400/40 transition-all"></div>
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-9 h-9 relative z-10 drop-shadow-[0_0_8px_rgba(0,240,255,0.8)]">
+                <path d="M32 4L56 18V46L32 60L8 46V18L32 4Z" stroke="url(#cp_grad_1)" stroke-width="2.5" fill="#081226" fill-opacity="0.85"/>
+                <path d="M32 11L49 21V43L32 53L15 43V21L32 11Z" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 2"/>
+                <path d="M24 20V45" stroke="#00F0FF" stroke-width="3" stroke-linecap="round"/>
+                <path d="M24 21H42L37 28.5L42 36H24" fill="url(#cp_grad_2)" stroke="#00F0FF" stroke-width="2" stroke-linejoin="round"/>
+                <circle cx="24" cy="45" r="3" fill="#050B18" stroke="#00F0FF" stroke-width="2"/>
+                <circle cx="42" cy="21" r="2" fill="#FFFFFF"/>
+                <defs>
+                  <linearGradient id="cp_grad_1" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#00F0FF"/>
+                    <stop offset="0.5" stop-color="#38BDF8"/>
+                    <stop offset="1" stop-color="#8B5CF6"/>
+                  </linearGradient>
+                  <linearGradient id="cp_grad_2" x1="24" y1="21" x2="42" y2="36" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#00F0FF" stop-opacity="0.55"/>
+                    <stop offset="1" stop-color="#8B5CF6" stop-opacity="0.25"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span class="font-display font-extrabold text-xs sm:text-sm tracking-[0.26em] text-white group-hover:text-cyan-300 transition-colors">
+              CHECKPOINT
+            </span>
+          </a>
+
+          <!-- Robozinho Mascote Parado ao lado da Logo dando Tchau -->
+          <div class="relative flex items-center select-none" title="Olá! Bem-vindo à Checkpoint">
+            <svg viewBox="0 0 72 76" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-11 h-12 sm:w-12 sm:h-12 drop-shadow-[0_0_10px_rgba(0,240,255,0.45)]">
+              <!-- Sombra no chão (parado) -->
+              <ellipse cx="34" cy="71" rx="15" ry="3" fill="#00F0FF" fill-opacity="0.22"/>
+              <!-- Antena -->
+              <line x1="34" y1="6" x2="34" y2="14" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="34" cy="5" r="3" fill="#00F0FF" class="animate-pulse"/>
+              <!-- Cabeça -->
+              <rect x="18" y="14" width="32" height="22" rx="8" fill="#0A162E" stroke="#00F0FF" stroke-width="2"/>
+              <!-- Orelhas -->
+              <rect x="14" y="21" width="4" height="8" rx="2" fill="#38BDF8"/>
+              <rect x="50" y="21" width="4" height="8" rx="2" fill="#38BDF8"/>
+              <!-- Visor / Rosto -->
+              <rect x="22" y="18" width="24" height="14" rx="5" fill="#030712"/>
+              <!-- Olhos felizes -->
+              <circle cx="28.5" cy="24" r="2.5" fill="#00F0FF"/>
+              <circle cx="39.5" cy="24" r="2.5" fill="#00F0FF"/>
+              <circle cx="29.3" cy="23.2" r="0.9" fill="#FFFFFF"/>
+              <circle cx="40.3" cy="23.2" r="0.9" fill="#FFFFFF"/>
+              <!-- Sorriso -->
+              <path d="M31 28.2C32.5 29.8 35.5 29.8 37 28.2" stroke="#00F0FF" stroke-width="1.6" stroke-linecap="round"/>
+              <!-- Pescoço -->
+              <rect x="30" y="36" width="8" height="3" rx="1.5" fill="#38BDF8"/>
+              <!-- Tronco -->
+              <rect x="21" y="39" width="26" height="20" rx="6" fill="#0A162E" stroke="#38BDF8" stroke-width="2"/>
+              <!-- Núcleo peitoral -->
+              <circle cx="34" cy="49" r="4" fill="#00F0FF" fill-opacity="0.25" stroke="#00F0FF" stroke-width="1.5"/>
+              <circle cx="34" cy="49" r="1.6" fill="#00F0FF"/>
+              <!-- Braço Esquerdo (parado ao lado do corpo) -->
+              <path d="M21 43C16 44 14 49 15 54" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="15" cy="55" r="2.5" fill="#00F0FF"/>
+              <!-- Braço Direito Levantado Dando Tchau -->
+              <g style="transform-origin: 47px 43px;" class="animate-[wave_1.6s_ease-in-out_infinite]">
+                <path d="M47 43C54 40 58 34 57 26" stroke="#00F0FF" stroke-width="3.2" stroke-linecap="round"/>
+                <!-- Mãozinha aberta acenando -->
+                <circle cx="57" cy="24" r="3.5" fill="#0A162E" stroke="#00F0FF" stroke-width="2"/>
+                <path d="M55 20L54 17M57 19.5L57 16M59 20.5L60.5 17.5" stroke="#00F0FF" stroke-width="1.5" stroke-linecap="round"/>
+              </g>
+              <!-- Pernas paradas -->
+              <rect x="25" y="59" width="5" height="8" rx="2" fill="#38BDF8"/>
+              <rect x="38" y="59" width="5" height="8" rx="2" fill="#38BDF8"/>
+              <!-- Pés -->
+              <rect x="23" y="66" width="8" height="3.5" rx="1.75" fill="#00F0FF"/>
+              <rect x="37" y="66" width="8" height="3.5" rx="1.75" fill="#00F0FF"/>
             </svg>
           </div>
-          <span class="font-display font-extrabold text-xs sm:text-sm tracking-[0.26em] text-white group-hover:text-cyan-300 transition-colors">
-            CHECKPOINT
-          </span>
-        </a>
+        </div>
 
         <!-- Links de Navegação Desktop -->
         <div class="hidden md:flex items-center gap-8 font-tech text-sm tracking-wide">
@@ -569,7 +626,7 @@
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-tech text-slate-300 mb-1">Link do Site Online (URL) *</label>
-              <input type="url" id="proj-url" required placeholder="https://seusite.vercel.app/" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-cyan-400 text-sm text-white focus:outline-none">
+              <input type="text" id="proj-url" required placeholder="https://seusite.vercel.app/" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-cyan-400 text-sm text-white focus:outline-none">
             </div>
 
             <div>
@@ -709,7 +766,6 @@
     let projects = [];
     let currentCategory = 'Todos';
     let isAdminAuthenticated = false;
-    let seededAutomatically = false;
 
     // Capa SVG de fallback automático
     function buildFallbackCoverDataUrl(proj) {
@@ -775,26 +831,12 @@
 
     // ESCUTA EM TEMPO REAL DO CLOUD FIRESTORE
     const q = query(projetosCol, orderBy("createdAt", "asc"));
-    onSnapshot(q, async (snapshot) => {
-      if (snapshot.empty && !seededAutomatically) {
-        seededAutomatically = true;
-        // Popula automaticamente a coleção 'projetos' na primeira execução se estiver vazia
-        try {
-          for (const item of INITIAL_PROJECTS) {
-            await setDoc(doc(db, "projetos", item.id), item);
-          }
-          return;
-        } catch (err) {
-          console.warn("Não foi possível popular projetos iniciais automaticamente:", err);
-          projects = [...INITIAL_PROJECTS];
-        }
-      } else {
-        projects = snapshot.docs.map(d => ({
-          id: d.id,
-          ...d.data(),
-          techs: Array.isArray(d.data().techs) ? d.data().techs : []
-        }));
-      }
+    onSnapshot(q, (snapshot) => {
+      projects = snapshot.docs.map(d => ({
+        id: d.id,
+        ...d.data(),
+        techs: Array.isArray(d.data().techs) ? d.data().techs : []
+      }));
 
       renderProjects();
       renderAdminList();
@@ -845,8 +887,12 @@
       grid.innerHTML = filtered.map(proj => {
         const fallbackCover = buildFallbackCoverDataUrl(proj);
         const coverSrc = proj.cover && proj.cover.trim() ? proj.cover.trim() : fallbackCover;
-        const cleanDomain = proj.url
-          ? proj.url.replace(/^https?:\/\//, '').replace(/\/$/, '')
+        const rawUrl = (proj.url || '').trim();
+        const safeHref = rawUrl
+          ? (/^https?:\/\//i.test(rawUrl) ? rawUrl : 'https://' + rawUrl)
+          : '#portfolio';
+        const cleanDomain = safeHref !== '#portfolio'
+          ? safeHref.replace(/^https?:\/\//i, '').replace(/\/$/, '')
           : `${proj.id}.checkpoint.dev`;
 
         const techTags = (proj.techs || []).map(t =>
@@ -870,17 +916,17 @@
                 </span>
               </div>
 
-              <a href="${escapeHtml(proj.url)}" target="_blank" rel="noopener noreferrer" class="block relative h-52 overflow-hidden bg-navy-900">
+              <a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" onclick="return openProjectLink(event, '${escapeHtml(safeHref)}')" class="block relative z-10 h-52 overflow-hidden bg-navy-900 touch-manipulation cursor-pointer">
                 <img
                   src="${escapeHtml(coverSrc)}"
                   onerror="this.onerror=null; this.src='${fallbackCover}';"
                   alt="Capa - ${escapeHtml(proj.title)}"
                   loading="lazy"
-                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 pointer-events-none"
                 />
-                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity pointer-events-none"></div>
 
-                <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg text-[11px] font-tech font-semibold backdrop-blur-md bg-navy-950/85 text-white border border-white/15 shadow">
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg text-[11px] font-tech font-semibold backdrop-blur-md bg-navy-950/85 text-white border border-white/15 shadow pointer-events-none">
                   ${escapeHtml(proj.category)}
                 </span>
               </a>
@@ -901,9 +947,9 @@
                   ${techTags}
                 </div>
 
-                <a href="${escapeHtml(proj.url)}" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#00e5ff] to-[#00b8d4] hover:brightness-110 text-[#030a17] font-display font-extrabold text-xs tracking-wider inline-flex items-center justify-center gap-2 shadow-[0_0_24px_rgba(0,229,255,0.45)] transition-all transform hover:-translate-y-0.5" title="Abrir site oficial em nova aba">
+                <a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" onclick="return openProjectLink(event, '${escapeHtml(safeHref)}')" class="relative z-10 w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#00e5ff] to-[#00b8d4] active:scale-[0.99] hover:brightness-110 text-[#030a17] font-display font-extrabold text-xs tracking-wider inline-flex items-center justify-center gap-2 shadow-[0_0_24px_rgba(0,229,255,0.45)] transition-all touch-manipulation cursor-pointer" title="Abrir site oficial">
                   <span>Veja o Site Online</span>
-                  <i data-lucide="external-link" class="w-4 h-4 shrink-0"></i>
+                  <i data-lucide="external-link" class="w-4 h-4 shrink-0 pointer-events-none"></i>
                 </a>
               </div>
             </div>
@@ -1041,7 +1087,10 @@
         id,
         title: document.getElementById('proj-title').value.trim(),
         category: document.getElementById('proj-category').value,
-        url: document.getElementById('proj-url').value.trim(),
+        url: (() => {
+          const u = document.getElementById('proj-url').value.trim();
+          return u && !/^https?:\/\//i.test(u) ? 'https://' + u : u;
+        })(),
         cover: document.getElementById('proj-cover').value.trim(),
         techs: document.getElementById('proj-techs').value.split(',').map(t => t.trim()).filter(Boolean),
         description: document.getElementById('proj-desc').value.trim(),
@@ -1182,6 +1231,24 @@
         setTimeout(() => toast.remove(), 300);
       }, 3600);
     }
+
+    window.openProjectLink = function(event, url) {
+      if (!url || url === '#portfolio') {
+        if (event) event.preventDefault();
+        showToast('Este projeto ainda não possui um link publicado.', 'warning');
+        return false;
+      }
+      const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+      if (isMobile) {
+        if (event) event.preventDefault();
+        const win = window.open(url, '_blank', 'noopener,noreferrer');
+        if (!win) {
+          window.location.href = url;
+        }
+        return false;
+      }
+      return true;
+    };
 
     window.copyEmail = function() {
       const tempInput = document.createElement('input');
