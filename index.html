@@ -59,6 +59,29 @@
       pointer-events: none;
     }
 
+    /* IMAGEM FIXA DO ROBÔ NO FUNDO */
+    .bg-watermark-bot {
+      position: fixed;
+      right: -30px;
+      bottom: 20px;
+      width: 340px;
+      height: 370px;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.08;
+      filter: drop-shadow(0 0 30px rgba(34, 211, 238, 0.35));
+    }
+
+    @media (max-width: 768px) {
+      .bg-watermark-bot {
+        width: 220px;
+        height: 240px;
+        right: -20px;
+        bottom: 10px;
+        opacity: 0.06;
+      }
+    }
+
     /* HEADER */
     header {
       position: sticky;
@@ -142,7 +165,7 @@
       z-index: 10;
     }
 
-    /* HERO INICIAL CONFORME FOTO 2 */
+    /* HERO INICIAL */
     .hero {
       max-width: 980px;
       margin: 0 auto;
@@ -163,6 +186,58 @@
       filter: drop-shadow(0 0 22px rgba(34, 211, 238, 0.42));
     }
 
+    .hero-brand-row {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.35rem;
+    }
+
+    /* ROBÔ DANDO TCHAUZINHO PRÓXIMO À LOGO */
+    .hero-wave-bot {
+      position: absolute;
+      left: -82px;
+      top: -16px;
+      width: 68px;
+      height: 76px;
+      pointer-events: none;
+      filter: drop-shadow(0 0 16px rgba(34, 211, 238, 0.45));
+      animation: botGentleBob 3s ease-in-out infinite;
+    }
+
+    @keyframes botGentleBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .bot-waving-arm {
+      transform-origin: 24px 80px;
+      animation: robotWave 1.5s ease-in-out infinite;
+    }
+
+    @keyframes robotWave {
+      0%, 100% { transform: rotate(-18deg); }
+      25% { transform: rotate(-48deg); }
+      50% { transform: rotate(-14deg); }
+      75% { transform: rotate(-45deg); }
+    }
+
+    @media (max-width: 560px) {
+      .hero-wave-bot {
+        position: static;
+        width: 54px;
+        height: 60px;
+        margin-right: 8px;
+      }
+    }
+
+    .hero-brand-text-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
     .hero-subtitle-brand {
       font-family: 'Orbitron', sans-serif;
       font-size: 1.65rem;
@@ -178,7 +253,6 @@
       letter-spacing: 0.28em;
       color: var(--cyan);
       text-transform: uppercase;
-      margin-bottom: 1.35rem;
     }
 
     .hero-main-title {
@@ -221,7 +295,6 @@
       font-weight: 700;
     }
 
-    .hero-copy p a,
     .hero-copy p .highlight-link {
       color: var(--cyan);
       font-weight: 600;
@@ -250,7 +323,7 @@
       box-shadow: 0 0 36px rgba(34, 211, 238, 0.75);
     }
 
-    /* SEÇÃO CO-FUNDADORES CONFORME FOTO 1 */
+    /* SEÇÃO CO-FUNDADORES */
     .founders-section {
       max-width: 1160px;
       margin: 0 auto 3.5rem;
@@ -870,42 +943,34 @@
       cursor: pointer;
       font-size: 0.78rem;
     }
-
-    /* ROBÔ INTERATIVO CP-BOT (SEM CAIXA DE TEXTO) */
-    #cp-bot {
-      position: fixed;
-      width: 60px;
-      height: 70px;
-      z-index: 40;
-      cursor: pointer;
-      user-select: none;
-      transition: left 1.6s cubic-bezier(0.22, 1, 0.36, 1), top 1.6s cubic-bezier(0.22, 1, 0.36, 1);
-      filter: drop-shadow(0 0 16px rgba(34, 211, 238, 0.4));
-    }
-
-    #cp-bot.spin {
-      animation: botSpin 0.65s ease-in-out;
-    }
-
-    @keyframes botSpin {
-      0% { transform: scale(1) rotate(0deg); }
-      50% { transform: scale(1.16) rotate(180deg); }
-      100% { transform: scale(1) rotate(360deg); }
-    }
-
-    .bot-float {
-      animation: botHover 2.8s ease-in-out infinite;
-    }
-
-    @keyframes botHover {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
-    }
   </style>
 </head>
 <body>
   <canvas id="particles-canvas"></canvas>
   <div class="grid-overlay"></div>
+
+  <!-- IMAGEM FIXA DO ROBÔ NO FUNDO -->
+  <div class="bg-watermark-bot" aria-hidden="true">
+    <svg width="100%" height="100%" viewBox="0 0 110 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="62" y1="16" x2="62" y2="30" stroke="#22d3ee" stroke-width="3.5" stroke-linecap="round" />
+      <circle cx="62" cy="13" r="5.5" fill="#22d3ee" />
+      <rect x="27" y="42" width="10" height="22" rx="5" fill="#1d4ed8" stroke="#38bdf8" stroke-width="2.5" />
+      <rect x="87" y="42" width="10" height="22" rx="5" fill="#1d4ed8" stroke="#38bdf8" stroke-width="2.5" />
+      <rect x="36" y="30" width="52" height="42" rx="16" fill="#071931" stroke="#22d3ee" stroke-width="3.2" />
+      <rect x="42" y="36" width="40" height="30" rx="11" fill="#030b18" />
+      <circle cx="53" cy="49" r="5" fill="#22d3ee" />
+      <circle cx="71" cy="49" r="5" fill="#22d3ee" />
+      <circle cx="51.5" cy="47.5" r="1.5" fill="#e0f2fe" />
+      <circle cx="69.5" cy="47.5" r="1.5" fill="#e0f2fe" />
+      <path d="M57 57.5C59 60.5 65 60.5 67 57.5" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round" />
+      <rect x="24" y="76" width="8" height="17" rx="4" fill="#071931" stroke="#22d3ee" stroke-width="2.6" />
+      <rect x="92" y="76" width="8" height="17" rx="4" fill="#071931" stroke="#22d3ee" stroke-width="2.6" />
+      <path d="M44 77H80L75 99H49L44 77Z" fill="#071931" stroke="#22d3ee" stroke-width="2.8" stroke-linejoin="round" />
+      <polygon points="62,82 68,88 62,94 56,88" fill="#22d3ee" />
+      <ellipse cx="62" cy="103" rx="11" ry="3.5" fill="#22d3ee" opacity="0.7" />
+      <polygon points="52,99 72,99 62,115" fill="#38bdf8" opacity="0.85" />
+    </svg>
+  </div>
 
   <header>
     <div class="nav-container">
@@ -939,8 +1004,48 @@
         </svg>
       </div>
 
-      <div class="hero-subtitle-brand">CHECKPOINT</div>
-      <div class="hero-tagline">DIGITAL STUDIO &amp; WEB SOLUTIONS</div>
+      <!-- ROBÔ DANDO TCHAUZINHO PRÓXIMO À LOGO -->
+      <div class="hero-brand-row">
+        <div class="hero-wave-bot" aria-hidden="true">
+          <svg width="100%" height="100%" viewBox="0 0 110 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="22" cy="22" r="13" fill="#06162a" stroke="#1e3a5f" stroke-width="2" />
+            <path d="M17.5 17.5L27 21.5L22.5 23.2L20.8 27.5L17.5 17.5Z" stroke="#38bdf8" stroke-width="1.8" stroke-linejoin="round" />
+
+            <line x1="62" y1="16" x2="62" y2="30" stroke="#22d3ee" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="62" cy="13" r="5.5" fill="#22d3ee" />
+
+            <rect x="27" y="42" width="10" height="22" rx="5" fill="#1d4ed8" stroke="#38bdf8" stroke-width="2.5" />
+            <rect x="87" y="42" width="10" height="22" rx="5" fill="#1d4ed8" stroke="#38bdf8" stroke-width="2.5" />
+
+            <rect x="36" y="30" width="52" height="42" rx="16" fill="#071931" stroke="#22d3ee" stroke-width="3.2" />
+            <rect x="42" y="36" width="40" height="30" rx="11" fill="#030b18" />
+
+            <circle cx="53" cy="49" r="5" fill="#22d3ee" />
+            <circle cx="71" cy="49" r="5" fill="#22d3ee" />
+            <circle cx="51.5" cy="47.5" r="1.5" fill="#e0f2fe" />
+            <circle cx="69.5" cy="47.5" r="1.5" fill="#e0f2fe" />
+
+            <path d="M57 57.5C59 60.5 65 60.5 67 57.5" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round" />
+
+            <g class="bot-waving-arm">
+              <rect x="18" y="62" width="8" height="18" rx="4" fill="#071931" stroke="#22d3ee" stroke-width="2.6" />
+            </g>
+
+            <rect x="92" y="76" width="8" height="17" rx="4" fill="#071931" stroke="#22d3ee" stroke-width="2.6" />
+
+            <path d="M44 77H80L75 99H49L44 77Z" fill="#071931" stroke="#22d3ee" stroke-width="2.8" stroke-linejoin="round" />
+            <polygon points="62,82 68,88 62,94 56,88" fill="#22d3ee" />
+
+            <ellipse cx="62" cy="103" rx="11" ry="3.5" fill="#22d3ee" opacity="0.7" />
+            <polygon points="52,99 72,99 62,115" fill="#38bdf8" opacity="0.85" />
+          </svg>
+        </div>
+
+        <div class="hero-brand-text-group">
+          <div class="hero-subtitle-brand">CHECKPOINT</div>
+          <div class="hero-tagline">DIGITAL STUDIO &amp; WEB SOLUTIONS</div>
+        </div>
+      </div>
 
       <h1 class="hero-main-title">
         TECNOLOGIA QUE<br />
@@ -979,7 +1084,14 @@
         </article>
 
         <article class="founder-card player-2">
-          <div class="founder-icon-box">⊞</div>
+          <div class="founder-icon-box" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="4" width="18" height="16" rx="3.5" stroke="currentColor" stroke-width="2" />
+              <path d="M3 9H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <rect x="6.5" y="12.5" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.8" />
+              <path d="M14 13H17.5M14 16.5H16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </div>
           <div class="founder-role">CO-FUNDADOR // PLAYER 02</div>
           <h2 class="founder-title">UI/UX &amp; Front-End</h2>
           <p class="founder-desc">
@@ -1020,22 +1132,6 @@
   <footer>
     <p>© 2026 <strong>CHECKPOINT</strong> — Digital Studio &amp; Web Solutions. Todos os direitos reservados.</p>
   </footer>
-
-  <!-- ROBÔ INTERATIVO CP-BOT (SEM CAIXA DE TEXTO) -->
-  <div id="cp-bot" title="CP-BOT">
-    <div class="bot-float">
-      <svg width="60" height="70" viewBox="0 0 80 92" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <line x1="40" y1="6" x2="40" y2="18" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" />
-        <circle cx="40" cy="5" r="4" fill="#22d3ee" />
-        <rect x="16" y="18" width="48" height="34" rx="14" fill="#07172c" stroke="#22d3ee" stroke-width="2.5" />
-        <rect x="22" y="24" width="36" height="22" rx="9" fill="#020814" />
-        <circle id="bot-eye-left" cx="32" cy="35" r="4.5" fill="#22d3ee" />
-        <circle id="bot-eye-right" cx="48" cy="35" r="4.5" fill="#22d3ee" />
-        <path d="M26 56 C26 52, 54 52, 54 56 L50 74 C49 78, 31 78, 30 74 Z" fill="#0f233e" stroke="#38bdf8" stroke-width="2.2" />
-        <circle cx="40" cy="64" r="4" fill="#22d3ee" />
-      </svg>
-    </div>
-  </div>
 
   <!-- MODAL ADMIN -->
   <div class="modal-backdrop" id="admin-modal">
@@ -1255,8 +1351,6 @@
           </div>
         </article>
       `).join('');
-
-      setTimeout(ensureBotNotOverlapping, 120);
     }
 
     function renderAdminList() {
@@ -1453,100 +1547,9 @@
       draw();
     }
 
-    // ROBÔ CP-BOT INTELIGENTE (EVITA SOBREPOR TEXTOS E BOTÕES)
-    const botEl = document.getElementById('cp-bot');
-    let botPos = { x: 24, y: 120 };
-
-    function getOccupiedRects() {
-      const selectors = 'header, footer, h1, h2, h3, p, a, button, .project-card, .founder-card, .hero-hex-wrap, .hero-subtitle-brand, .hero-tagline, .hero-typewriter, .sync-status-bar';
-      const nodes = document.querySelectorAll(selectors);
-      const rects = [];
-      nodes.forEach(el => {
-        const r = el.getBoundingClientRect();
-        if (r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight) {
-          rects.push({
-            left: r.left - 14,
-            right: r.right + 14,
-            top: r.top - 14,
-            bottom: r.bottom + 14
-          });
-        }
-      });
-      return rects;
-    }
-
-    function isAreaFree(x, y, occupied) {
-      const bw = 60;
-      const bh = 70;
-      if (x < 10 || y < 80 || x + bw > window.innerWidth - 10 || y + bh > window.innerHeight - 10) {
-        return false;
-      }
-      return !occupied.some(
-        r => !(x + bw < r.left || x > r.right || y + bh < r.top || y > r.bottom)
-      );
-    }
-
-    function findFreeSpot() {
-      const occupied = getOccupiedRects();
-      const candidates = [];
-      for (let i = 0; i < 45; i++) {
-        const rx = Math.floor(Math.random() * (window.innerWidth - 80)) + 10;
-        const ry = Math.floor(Math.random() * (window.innerHeight - 160)) + 85;
-        if (isAreaFree(rx, ry, occupied)) {
-          candidates.push({ x: rx, y: ry });
-        }
-      }
-      if (candidates.length > 0) {
-        return candidates[Math.floor(Math.random() * candidates.length)];
-      }
-      const sideX = Math.random() > 0.5 ? 12 : Math.max(12, window.innerWidth - 74);
-      return { x: sideX, y: Math.max(88, window.innerHeight - 105) };
-    }
-
-    function moveBotTo(pos) {
-      botPos = pos;
-      botEl.style.left = `${pos.x}px`;
-      botEl.style.top = `${pos.y}px`;
-    }
-
-    function ensureBotNotOverlapping() {
-      const occupied = getOccupiedRects();
-      if (!isAreaFree(botPos.x, botPos.y, occupied)) {
-        moveBotTo(findFreeSpot());
-      }
-    }
-
-    botEl.addEventListener('click', () => {
-      botEl.classList.remove('spin');
-      void botEl.offsetWidth;
-      botEl.classList.add('spin');
-      moveBotTo(findFreeSpot());
-    });
-
-    window.addEventListener('mousemove', e => {
-      const dx = Math.max(-2.5, Math.min(2.5, (e.clientX - (botPos.x + 30)) / 90));
-      const dy = Math.max(-2.5, Math.min(2.5, (e.clientY - (botPos.y + 35)) / 90));
-      const leftEye = document.getElementById('bot-eye-left');
-      const rightEye = document.getElementById('bot-eye-right');
-      if (leftEye && rightEye) {
-        leftEye.setAttribute('cx', 32 + dx);
-        leftEye.setAttribute('cy', 35 + dy);
-        rightEye.setAttribute('cx', 48 + dx);
-        rightEye.setAttribute('cy', 35 + dy);
-      }
-    });
-
-    window.addEventListener('scroll', ensureBotNotOverlapping, { passive: true });
-    window.addEventListener('resize', ensureBotNotOverlapping);
-
-    setInterval(() => {
-      moveBotTo(findFreeSpot());
-    }, 5500);
-
     // INICIALIZAÇÃO
     initParticles();
     startTypewriter();
-    moveBotTo(findFreeSpot());
     fetchFromGoogleSheets();
   </script>
 </body>
