@@ -119,6 +119,26 @@
       50% { opacity: 0; }
     }
 
+    /* Animações do Robô Interativo CP-BOT */
+    @keyframes botHover {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+
+    @keyframes thrusterPulse {
+      0%, 100% { transform: scaleY(0.85); opacity: 0.75; }
+      50% { transform: scaleY(1.25); opacity: 1; }
+    }
+
+    .bot-floating {
+      animation: botHover 2.8s ease-in-out infinite;
+    }
+
+    .bot-thruster {
+      transform-origin: top center;
+      animation: thrusterPulse 0.45s ease-in-out infinite;
+    }
+
     /* Scrollbar customizada */
     ::-webkit-scrollbar {
       width: 8px;
@@ -145,6 +165,73 @@
   <!-- Notificação Toast -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
+  <!-- ===================================================================== -->
+  <!-- ROBÔ INTERATIVO AUTÔNOMO (CP-BOT - SEM CAIXA DE TEXTO)                -->
+  <!-- ===================================================================== -->
+  <div id="cp-bot-wrapper" class="fixed z-40 select-none transition-all duration-[2200ms] ease-in-out" style="bottom: 28px; right: 28px;">
+    <!-- Corpo do Robô SVG -->
+    <div id="cp-bot-avatar" onclick="handleBotClick()" title="CP-BOT — Clique para interagir ou arraste!" class="bot-floating cursor-pointer relative w-16 h-20 sm:w-20 sm:h-24 mx-auto group">
+      <!-- Aura de luz -->
+      <div class="absolute inset-2 rounded-full bg-cyan-400/20 blur-xl group-hover:bg-cyan-400/40 transition-all"></div>
+
+      <svg class="w-full h-full relative z-10 drop-shadow-[0_8px_18px_rgba(0,240,255,0.35)]" viewBox="0 0 120 140" fill="none">
+        <defs>
+          <linearGradient id="botBodyGrad" x1="20" y1="20" x2="100" y2="110" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#162f63"/>
+            <stop offset="50%" stop-color="#0a1836"/>
+            <stop offset="100%" stop-color="#040a18"/>
+          </linearGradient>
+          <linearGradient id="botCyanGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#00f0ff"/>
+            <stop offset="100%" stop-color="#3b82f6"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Antena Superior -->
+        <line x1="60" y1="24" x2="60" y2="10" stroke="#00f0ff" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="60" cy="8" r="5" fill="#00f0ff" class="animate-pulse"/>
+
+        <!-- Orelhas / Fones Laterais -->
+        <rect x="16" y="42" width="8" height="22" rx="4" fill="#3b82f6" stroke="#00f0ff" stroke-width="1.5"/>
+        <rect x="96" y="42" width="8" height="22" rx="4" fill="#3b82f6" stroke="#00f0ff" stroke-width="1.5"/>
+
+        <!-- Cabeça / Capacete -->
+        <rect x="24" y="24" width="72" height="54" rx="22" fill="url(#botBodyGrad)" stroke="url(#botCyanGrad)" stroke-width="3"/>
+
+        <!-- Visor Digital Escuro -->
+        <rect x="33" y="34" width="54" height="34" rx="14" fill="#030712" stroke="rgba(0,240,255,0.35)" stroke-width="1.5"/>
+
+        <!-- Olhos Expressivos (movem com o mouse) -->
+        <g id="cp-bot-eyes" class="transition-transform duration-150">
+          <ellipse cx="47" cy="50" rx="5.5" ry="7" fill="#00f0ff"/>
+          <circle cx="48.5" cy="48" r="2" fill="#ffffff"/>
+          <ellipse cx="73" cy="50" rx="5.5" ry="7" fill="#00f0ff"/>
+          <circle cx="74.5" cy="48" r="2" fill="#ffffff"/>
+          <!-- Sorriso Digital -->
+          <path d="M54 59 Q60 64 66 59" stroke="#00f0ff" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <!-- Tronco Flutuante -->
+        <path d="M38 83 H82 L76 108 H44 Z" fill="url(#botBodyGrad)" stroke="url(#botCyanGrad)" stroke-width="2.5" stroke-linejoin="round"/>
+        <!-- Núcleo de Energia no Peito -->
+        <polygon points="60,89 67,95 60,101 53,95" fill="#00f0ff" opacity="0.9"/>
+
+        <!-- Braços Flutuantes -->
+        <rect x="23" y="85" width="9" height="18" rx="4.5" fill="#0e2047" stroke="#00f0ff" stroke-width="2" transform="rotate(12 23 85)"/>
+        <rect x="88" y="83" width="9" height="18" rx="4.5" fill="#0e2047" stroke="#00f0ff" stroke-width="2" transform="rotate(-18 88 83)"/>
+
+        <!-- Propulsor Inferior -->
+        <ellipse cx="60" cy="112" rx="12" ry="4" fill="#00f0ff" opacity="0.8"/>
+        <polygon points="50,113 70,113 60,134" fill="url(#botCyanGrad)" class="bot-thruster" opacity="0.7"/>
+      </svg>
+
+      <!-- Botão discreto para pausar movimento -->
+      <button onclick="toggleBotRoam(event)" id="cp-bot-pin-btn" title="Fixar ou liberar movimento do robô" class="absolute -top-1 -left-1 z-20 w-6 h-6 rounded-full bg-navy-900 border border-cyan-400/40 text-cyan-300 hover:bg-cyan-400 hover:text-navy-950 flex items-center justify-center text-[10px] shadow-md transition-colors">
+        <i data-lucide="navigation" class="w-3 h-3"></i>
+      </button>
+    </div>
+  </div>
+
   <!-- Cabeçalho / Navegação -->
   <header class="sticky top-0 z-40 glass-panel border-b border-cyan-500/15">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
@@ -162,7 +249,6 @@
       <!-- Links de Navegação -->
       <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
         <a href="#inicio" class="hover:text-cyan-400 transition-colors">Início</a>
-        <a href="#sobre" class="hover:text-cyan-400 transition-colors">Nossa História</a>
         <a href="#projetos" class="hover:text-cyan-400 transition-colors">Projetos</a>
       </nav>
 
@@ -225,76 +311,22 @@
         <span id="typing-text" class="typing-cursor"></span>
       </p>
 
-      <!-- Subtítulo -->
-      <p class="mt-5 max-w-2xl text-base sm:text-lg text-slate-300 leading-relaxed">
-        Nascida da amizade e da obsessão por tecnologia de <strong class="text-white font-semibold">dois amantes da tecnologia</strong>, a Checkpoint projeta plataformas digitais de alta performance, design futurista e arquitetura escalável.
-      </p>
+      <!-- Subtítulo em 2 Parágrafos: Significado de Checkpoint nos Jogos + Os Dois Amigos -->
+      <div class="mt-5 max-w-2xl space-y-3.5 text-base sm:text-lg text-slate-300 leading-relaxed">
+        <p>
+          Assim como nos jogos, onde o <strong class="text-cyan-300 font-semibold">Checkpoint</strong> representa o marco seguro que salva sua evolução e prepara você para o próximo nível, criamos a base digital que consolida o crescimento da sua empresa na internet.
+        </p>
+        <p class="text-sm sm:text-base text-slate-400">
+          Somos <strong class="text-white font-semibold">dois amigos unidos pela paixão por tecnologia</strong>, transformando ideias em páginas web modernas, catálogos interativos e soluções digitais sob medida para empreendedores.
+        </p>
+      </div>
 
-      <!-- Ações Principais -->
+      <!-- Ação Principal -->
       <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
         <a href="#projetos" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-navy-950 font-display font-bold text-xs sm:text-sm tracking-wider uppercase shadow-neon-strong transition-all flex items-center gap-2.5">
           <span>Explorar Portfólio</span>
           <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
         </a>
-        <a href="#sobre" class="px-7 py-3.5 rounded-xl bg-navy-800/80 hover:bg-navy-700 text-white border border-cyan-400/30 font-display font-semibold text-xs sm:text-sm tracking-wider uppercase transition-all">
-          Conhecer os Fundadores
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Seção: A História dos Dois Amigos + Especialidades -->
-  <section id="sobre" class="relative z-10 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-cyan-500/10">
-    <div class="max-w-6xl mx-auto">
-      <div class="text-center max-w-3xl mx-auto mb-14">
-        <span class="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400">// CONEXÃO &amp; PROPÓSITO</span>
-        <h2 class="mt-2 font-display font-bold text-2xl sm:text-4xl text-white">
-          Dois Amigos. Uma Visão Digital.
-        </h2>
-        <p class="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
-          Unimos nossa paixão por inovação para transformar ideias em presença digital profissional, acessível e pronta para gerar vendas reais para negócios locais e digitais.
-        </p>
-      </div>
-
-      <!-- Dois Quadros Atualizados: Páginas Web, Catálogos Online e Pequenos/Médios Empreendedores -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
-        <!-- Quadro 1 -->
-        <div class="glass-card rounded-2xl p-7 sm:p-8 relative overflow-hidden">
-          <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/35 flex items-center justify-center mb-6">
-            <i data-lucide="globe" class="w-6 h-6 text-cyan-400"></i>
-          </div>
-          <span class="font-mono text-xs tracking-[0.2em] text-cyan-400 uppercase">CO-FUNDADOR // PLAYER 01</span>
-          <h3 class="mt-2 font-display font-bold text-xl sm:text-2xl text-white">
-            Sites &amp; Páginas Web Estratégicas
-          </h3>
-          <p class="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
-            Criação de páginas web institucionais e landing pages modernas pensadas para pequenos e médios empreendedores conquistarem autoridade online e atraírem novos clientes todos os dias.
-          </p>
-          <div class="mt-6 flex flex-wrap gap-2">
-            <span class="px-3 py-1 rounded-lg bg-navy-900/90 border border-cyan-500/25 text-cyan-300 font-mono text-xs">Landing Pages</span>
-            <span class="px-3 py-1 rounded-lg bg-navy-900/90 border border-cyan-500/25 text-cyan-300 font-mono text-xs">Sites Profissionais</span>
-            <span class="px-3 py-1 rounded-lg bg-navy-900/90 border border-cyan-500/25 text-cyan-300 font-mono text-xs">Alta Conversão</span>
-          </div>
-        </div>
-
-        <!-- Quadro 2 -->
-        <div class="glass-card rounded-2xl p-7 sm:p-8 relative overflow-hidden">
-          <div class="w-12 h-12 rounded-xl bg-indigo-500/15 border border-indigo-400/35 flex items-center justify-center mb-6">
-            <i data-lucide="shopping-bag" class="w-6 h-6 text-indigo-300"></i>
-          </div>
-          <span class="font-mono text-xs tracking-[0.2em] text-indigo-300 uppercase">CO-FUNDADOR // PLAYER 02</span>
-          <h3 class="mt-2 font-display font-bold text-xl sm:text-2xl text-white">
-            Catálogos Online &amp; Vitrine Digital
-          </h3>
-          <p class="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
-            Desenvolvimento de catálogos e cardápios interativos para pequenos e médios negócios exibirem seus produtos com praticidade, carrinho inteligente e pedidos diretos no WhatsApp.
-          </p>
-          <div class="mt-6 flex flex-wrap gap-2">
-            <span class="px-3 py-1 rounded-lg bg-navy-900/90 border border-indigo-400/25 text-indigo-200 font-mono text-xs">Catálogos Online</span>
-            <span class="px-3 py-1 rounded-lg bg-navy-900/90 border border-indigo-400/25 text-indigo-200 font-mono text-xs">Cardápios Digitais</span>
-            <span class="px-3 py-1 rounded-lg bg-navy-900/90 border border-indigo-400/25 text-indigo-200 font-mono text-xs">Pequenos Negócios</span>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -603,417 +635,451 @@ function doPost(e) {
 
   <script>
     // =========================================================================
-    // CONFIGURAÇÃO & DADOS INICIAIS (COM CAPA OFICIAL DA DOCERIA)
+    // CONFIGURAÇÃO INICIAL E DADOS PADRÃO (DOCE AMOR DOCERIA EM DESTAQUE)
     // =========================================================================
     const ADMIN_PASSWORD = 'Tech2028#.28';
-    const STORAGE_KEY = 'checkpoint_portfolio_projects_v4';
+    const STORAGE_KEY_PROJECTS = 'checkpoint_projects_v2';
+    const STORAGE_KEY_SHEETS_URL = 'checkpoint_sheets_api_url';
+    const DEFAULT_SHEETS_URL = '';
 
-    // Cole aqui entre aspas a URL /exec da sua implantação do Google Apps Script para abrir conectada para todos os clientes
-    const DEFAULT_SHEETS_WEBAPP_URL = '';
-
-    // Capa SVG fiel à página inicial da Doce Amor Doceria
-    const DOCERIA_COVER_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-        <rect width="1200" height="630" fill="#fdf6f6"/>
-        <!-- Faixa superior vinho -->
-        <rect width="1200" height="34" fill="#6b1d24"/>
-        <text x="600" y="22" fill="#ffffff" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">
-          Importante: Para confirmarmos a encomenda e iniciarmos a confecção dos seus doces, solicitamos o pagamento antecipado de 50% do valor via Pix.
-        </text>
-        <!-- Cabeçalho -->
-        <rect y="34" width="1200" height="78" fill="#ffffff"/>
-        <line x1="0" y1="112" x2="1200" y2="112" stroke="#f3e2e4" stroke-width="2"/>
-        <circle cx="155" cy="73" r="24" fill="#fdf2f2" stroke="#7c232b" stroke-width="2"/>
-        <text x="155" y="71" fill="#7c232b" font-family="Georgia, serif" font-size="10" font-weight="bold" text-anchor="middle">Doce</text>
-        <text x="155" y="82" fill="#7c232b" font-family="Georgia, serif" font-size="10" font-weight="bold" text-anchor="middle">Amor</text>
-        <text x="192" y="70" fill="#5e1920" font-family="Georgia, serif" font-size="22" font-weight="bold">Doce Amor</text>
-        <text x="192" y="88" fill="#9e5b62" font-family="Arial, sans-serif" font-size="11" letter-spacing="2">BRIGADEIROS GOURMET</text>
-        <text x="640" y="78" fill="#5e1920" font-family="Arial, sans-serif" font-size="15" font-weight="bold">Início</text>
-        <text x="715" y="78" fill="#6b4c4f" font-family="Arial, sans-serif" font-size="15">Cardápio</text>
-        <text x="815" y="78" fill="#6b4c4f" font-family="Arial, sans-serif" font-size="15">Minha História</text>
-        <text x="945" y="78" fill="#6b4c4f" font-family="Arial, sans-serif" font-size="15">Contato</text>
-        <rect x="1025" y="51" width="135" height="44" rx="22" fill="#7c232b"/>
-        <text x="1092" y="78" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Minha Sacola (0)</text>
-        <!-- Conteúdo Hero -->
-        <rect x="125" y="155" width="245" height="28" rx="14" fill="#ffffff" stroke="#ebd4d7"/>
-        <text x="247" y="173" fill="#2e6f40" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">PEDIDO RÁPIDO DIRETO PELO WHATSAPP</text>
-        <text x="125" y="236" fill="#461217" font-family="Georgia, serif" font-size="46" font-weight="bold">Doces feitos com amor</text>
-        <text x="125" y="288" fill="#461217" font-family="Georgia, serif" font-size="46" font-weight="bold">para adoçar seu dia.</text>
-        <text x="125" y="332" fill="#6e4b4f" font-family="Arial, sans-serif" font-size="16">Escolha seus brigadeiros gourmet, tradicionais e bolos no cardápio</text>
-        <text x="125" y="355" fill="#6e4b4f" font-family="Arial, sans-serif" font-size="16">abaixo, monte sua sacola e envie o pedido prontinho para o nosso</text>
-        <text x="125" y="378" fill="#6e4b4f" font-family="Arial, sans-serif" font-size="16">WhatsApp com um clique.</text>
-        <!-- Botões -->
-        <rect x="125" y="405" width="185" height="48" rx="12" fill="#7c232b"/>
-        <text x="217" y="434" fill="#ffffff" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">Explorar Cardápio</text>
-        <rect x="325" y="405" width="155" height="48" rx="12" fill="#ffffff" stroke="#e2c6ca"/>
-        <text x="402" y="434" fill="#5e1920" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">Ver Sacola (0)</text>
-        <!-- Card Logo Direita -->
-        <rect x="705" y="150" width="370" height="275" rx="26" fill="#ffffff" stroke="#f0dfe1" stroke-width="2"/>
-        <circle cx="890" cy="285" r="95" fill="none" stroke="#7c232b" stroke-width="3" stroke-dasharray="6 5"/>
-        <circle cx="890" cy="285" r="82" fill="#fdf7f7" stroke="#7c232b" stroke-width="1.5"/>
-        <text x="890" y="275" fill="#7c232b" font-family="Georgia, serif" font-size="34" font-weight="bold" font-style="italic" text-anchor="middle">Doce</text>
-        <text x="890" y="312" fill="#7c232b" font-family="Georgia, serif" font-size="34" font-weight="bold" font-style="italic" text-anchor="middle">Amor</text>
-        <text x="890" y="336" fill="#9e5b62" font-family="Arial, sans-serif" font-size="10" letter-spacing="2" text-anchor="middle">BRIGADEIROS GOURMET</text>
-        <!-- Selo WhatsApp -->
-        <rect x="665" y="385" width="265" height="58" rx="16" fill="#ffffff" stroke="#ebd4d7"/>
-        <circle cx="700" cy="414" r="16" fill="#dcfce7"/>
-        <text x="730" y="409" fill="#94a3b8" font-family="Arial, sans-serif" font-size="10" font-weight="bold">SEM CADASTRO COMPLEXO</text>
-        <text x="730" y="427" fill="#3f1519" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Checkout direto no WhatsApp</text>
-        <!-- Etapas Rodapé -->
-        <rect y="505" width="1200" height="125" fill="#ffffff"/>
-        <rect x="125" y="528" width="295" height="75" rx="14" fill="#fdf7f7" stroke="#f2e3e5"/>
-        <text x="165" y="558" fill="#5e1920" font-family="Arial, sans-serif" font-size="14" font-weight="bold">1. Escolha seus doces e bolos</text>
-        <text x="165" y="580" fill="#7c5b5f" font-family="Arial, sans-serif" font-size="12">Personalize sabores e adicione à sacola.</text>
-        <rect x="452" y="528" width="295" height="75" rx="14" fill="#fdf7f7" stroke="#f2e3e5"/>
-        <text x="492" y="558" fill="#5e1920" font-family="Arial, sans-serif" font-size="14" font-weight="bold">2. Preencha o recebimento</text>
-        <text x="492" y="580" fill="#7c5b5f" font-family="Arial, sans-serif" font-size="12">Retirada ou entrega + QR Code Pix 50%.</text>
-        <rect x="780" y="528" width="295" height="75" rx="14" fill="#fdf7f7" stroke="#f2e3e5"/>
-        <text x="820" y="558" fill="#5e1920" font-family="Arial, sans-serif" font-size="14" font-weight="bold">3. Envie no WhatsApp</text>
-        <text x="820" y="580" fill="#7c5b5f" font-family="Arial, sans-serif" font-size="12">Resumo calculado pronto para enviar.</text>
-      </svg>
-    `);
+    const DOCERIA_FEATURED_PROJECT = {
+      id: 'doce-amor-doceria',
+      title: 'Doce Amor Doceria',
+      category: 'Cardápios Online',
+      url: 'https://doce-amor-site-ein24z37o-ttavar95s-projects.vercel.app/',
+      cover: 'preset:doceria-hero',
+      techs: 'Cardápio Digital, Carrinho WhatsApp, Design Responsivo',
+      description: 'Vitrine digital interativa com catálogo completo de brigadeiros gourmet, bolos artesanais, sacola inteligente e fechamento rápido de pedidos direto pelo WhatsApp.'
+    };
 
     const DEFAULT_PROJECTS = [
+      { ...DOCERIA_FEATURED_PROJECT },
       {
-        id: 'doce-amor-1',
-        title: 'Doce Amor Doceria',
-        category: 'Cardápios Online',
-        url: 'https://doce-amor-site-ein24z37o-ttavar95s-projects.vercel.app/',
-        cover: DOCERIA_COVER_SVG,
-        techs: 'HTML5, Tailwind CSS, Google Sheets, WhatsApp API, Pix',
-        description: 'Vitrine digital e cardápio interativo de confeitaria artesanal com carrosséis de bolos e brigadeiros, integração com Google Sheets e checkout direto pelo WhatsApp com sinal via Pix.'
-      },
-      {
-        id: 'modelo-landing-1',
-        title: 'Landing Page de Alta Conversão',
+        id: 'nexus-fit-lp',
+        title: 'Nexus Performance Studio',
         category: 'Landing Page',
-        url: 'https://doce-amor-site-ein24z37o-ttavar95s-projects.vercel.app/',
-        cover: '',
-        techs: 'Design Responsivo, Copy Estratégica, Botão WhatsApp',
-        description: 'Página única focada em captação de clientes e agendamentos rápidos para prestadores de serviços, clínicas e empreendedores locais.'
+        url: 'https://example.com/nexus-studio',
+        cover: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80',
+        techs: 'Landing Page, Alta Conversão, Agendamento Rápido',
+        description: 'Página de captura de alta velocidade desenvolvida para estúdio de treinamento personalizado, com foco em conversão mobile e integração direta.'
       },
       {
-        id: 'modelo-site-1',
-        title: 'Site Institucional para Empresas',
+        id: 'aurora-arquitetura',
+        title: 'Aurora Arquitetura & Interiores',
         category: 'Sites',
-        url: 'https://doce-amor-site-ein24z37o-ttavar95s-projects.vercel.app/',
-        cover: '',
-        techs: 'Identidade Visual, Catálogo de Serviços, SEO Local',
-        description: 'Website completo com apresentação da marca, portfólio de serviços, depoimentos e canais diretos de atendimento para pequenas e médias empresas.'
+        url: 'https://example.com/aurora-arquitetura',
+        cover: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80',
+        techs: 'Site Institucional, Galeria 4K, SEO Otimizado',
+        description: 'Plataforma institucional elegante para escritório de arquitetura contemporânea, exibindo portfólio de obras e captação de orçamentos.'
       }
     ];
 
     let projects = [];
     let currentFilter = 'Todos';
-    let isAdminAuthenticated = false;
 
     // =========================================================================
-    // UTILITÁRIOS DE NOTIFICAÇÃO E IMAGEM DE CAPA
+    // UTILITÁRIOS (ESCAPE HTML E TOASTS)
     // =========================================================================
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      const colors = {
+      if (!container) return;
+
+      const styles = {
         success: 'border-emerald-400/50 bg-navy-900/95 text-emerald-300',
-        warning: 'border-amber-400/50 bg-navy-900/95 text-amber-300',
         error: 'border-rose-400/50 bg-navy-900/95 text-rose-300',
         info: 'border-cyan-400/50 bg-navy-900/95 text-cyan-300'
       };
-      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border ${colors[type] || colors.info} shadow-xl backdrop-blur-md text-xs font-mono flex items-center gap-2 transition-all duration-300`;
-      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-current"></span><span>${message}</span>`;
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border backdrop-blur-md shadow-xl text-xs font-mono flex items-center gap-2 transition-all duration-300 ${styles[type] || styles.info}`;
+      toast.textContent = message;
       container.appendChild(toast);
+
       setTimeout(() => {
         toast.style.opacity = '0';
         toast.style.transform = 'translateY(8px)';
         setTimeout(() => toast.remove(), 300);
-      }, 3400);
-    }
-
-    function generateFallbackCover(title, category) {
-      const safeTitle = (title || 'Projeto Checkpoint').replace(/[<>&"']/g, '');
-      const safeCat = (category || 'Web').replace(/[<>&"']/g, '');
-      return 'data:image/svg+xml;utf8,' + encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
-          <defs>
-            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#071126"/>
-              <stop offset="100%" stop-color="#0e2047"/>
-            </linearGradient>
-          </defs>
-          <rect width="800" height="450" fill="url(#bg)"/>
-          <circle cx="680" cy="90" r="140" fill="rgba(0,240,255,0.08)"/>
-          <circle cx="120" cy="380" r="160" fill="rgba(59,130,246,0.1)"/>
-          <rect x="48" y="48" width="170" height="30" rx="15" fill="rgba(0,240,255,0.15)" stroke="rgba(0,240,255,0.4)"/>
-          <text x="133" y="68" fill="#00f0ff" font-family="monospace" font-size="13" font-weight="bold" text-anchor="middle">${safeCat}</text>
-          <text x="48" y="230" fill="#ffffff" font-family="sans-serif" font-size="34" font-weight="bold">${safeTitle}</text>
-          <text x="48" y="270" fill="#94a3b8" font-family="monospace" font-size="15">CHECKPOINT // DIGITAL STUDIO</text>
-        </svg>
-      `);
+      }, 3200);
     }
 
     // =========================================================================
-    // INTEGRAÇÃO COM GOOGLE SHEETS (LEITURA, GRAVAÇÃO E SINCRONIZAÇÃO)
+    // PARTÍCULAS INTERATIVAS E EFEITO DE DIGITAÇÃO
     // =========================================================================
-    function toggleAppsScriptHelp() {
-      const box = document.getElementById('apps-script-help-box');
-      if (box) box.classList.toggle('hidden');
-    }
+    function initParticles() {
+      const canvas = document.getElementById('particle-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
 
-    function copyAppsScriptCode() {
-      const src = document.getElementById('apps-script-source');
-      if (!src) return;
-      const textarea = document.createElement('textarea');
-      textarea.value = src.textContent;
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
-      showToast('Código do Google Apps Script copiado!', 'success');
-    }
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
 
-    function getSheetsApiUrl() {
-      return (localStorage.getItem('checkpoint_sheets_api_url') || DEFAULT_SHEETS_WEBAPP_URL || '').trim();
-    }
+      const count = Math.min(55, Math.floor((width * height) / 24000));
+      const particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: Math.random() * 1.8 + 0.8
+      }));
 
-    function updateSheetsStatusBadge(status, customLabel = '') {
-      const badge = document.getElementById('sheets-sync-badge');
-      const text = document.getElementById('sheets-sync-text');
-      const adminIndicator = document.getElementById('admin-sheets-indicator');
-      const apiUrl = getSheetsApiUrl();
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
 
-      if (!apiUrl) {
-        if (badge) badge.classList.add('hidden');
-        if (adminIndicator) {
-          adminIndicator.textContent = 'Modo Local (Planilha não conectada)';
-          adminIndicator.className = 'text-[11px] font-mono text-slate-400';
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(0, 240, 255, 0.55)';
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = `rgba(0, 240, 255, ${(1 - dist / 130) * 0.16})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
         }
-        return;
+        requestAnimationFrame(draw);
       }
 
-      if (badge) badge.classList.remove('hidden');
+      draw();
+    }
 
-      if (status === 'syncing') {
-        if (text) text.textContent = customLabel || 'SINCRONIZANDO PLANILHA...';
-        if (adminIndicator) {
-          adminIndicator.textContent = 'Sincronizando com Google Sheets...';
-          adminIndicator.className = 'text-[11px] font-mono text-amber-300';
+    function startTypingEffect() {
+      const target = document.getElementById('typing-text');
+      if (!target) return;
+
+      const phrases = [
+        'Landing Pages de Alta Conversão_',
+        'Sites Institucionais Sob Medida_',
+        'Cardápios Online Integrados ao WhatsApp_',
+        'Checkpoint: Seu Próximo Nível Digital_'
+      ];
+
+      let phraseIdx = 0;
+      let charIdx = 0;
+      let deleting = false;
+
+      function tick() {
+        const current = phrases[phraseIdx];
+        if (!deleting) {
+          target.textContent = current.slice(0, charIdx + 1);
+          charIdx++;
+          if (charIdx === current.length) {
+            deleting = true;
+            setTimeout(tick, 1800);
+            return;
+          }
+          setTimeout(tick, 55);
+        } else {
+          target.textContent = current.slice(0, charIdx - 1);
+          charIdx--;
+          if (charIdx === 0) {
+            deleting = false;
+            phraseIdx = (phraseIdx + 1) % phrases.length;
+            setTimeout(tick, 350);
+            return;
+          }
+          setTimeout(tick, 30);
         }
-      } else if (status === 'error') {
-        if (text) text.textContent = 'FALHA AO CONECTAR PLANILHA';
-        if (adminIndicator) {
-          adminIndicator.textContent = 'Erro de conexão com a URL do Apps Script';
-          adminIndicator.className = 'text-[11px] font-mono text-rose-400';
+      }
+
+      tick();
+    }
+
+    // =========================================================================
+    // PERSISTÊNCIA LOCAL E SINCRONIZAÇÃO COM GOOGLE SHEETS
+    // =========================================================================
+    function getSheetsApiUrl() {
+      return localStorage.getItem(STORAGE_KEY_SHEETS_URL) || DEFAULT_SHEETS_URL;
+    }
+
+    function updateSheetsStatusUI() {
+      const url = getSheetsApiUrl();
+      const badge = document.getElementById('sheets-sync-badge');
+      const indicator = document.getElementById('admin-sheets-indicator');
+      const input = document.getElementById('sheets-api-url');
+
+      if (input && url && !input.value) input.value = url;
+
+      if (url) {
+        if (badge) badge.classList.remove('hidden');
+        if (indicator) {
+          indicator.textContent = 'Conectado ao Google Sheets';
+          indicator.className = 'text-[11px] font-mono text-emerald-300';
         }
       } else {
-        if (text) text.textContent = customLabel || 'GOOGLE SHEETS CONECTADO';
-        if (adminIndicator) {
-          adminIndicator.textContent = 'Conectado e sincronizado com Google Sheets';
-          adminIndicator.className = 'text-[11px] font-mono text-emerald-300';
+        if (badge) badge.classList.add('hidden');
+        if (indicator) {
+          indicator.textContent = 'Modo Local (Planilha não conectada)';
+          indicator.className = 'text-[11px] font-mono text-slate-400';
         }
       }
     }
 
     function saveSheetsEndpoint() {
       const input = document.getElementById('sheets-api-url');
-      const url = (input.value || '').trim();
-      if (!url) {
-        localStorage.removeItem('checkpoint_sheets_api_url');
-        updateSheetsStatusBadge('local');
-        showToast('Conexão com planilha removida (modo local).', 'info');
-        return;
+      if (!input) return;
+      const url = input.value.trim();
+      localStorage.setItem(STORAGE_KEY_SHEETS_URL, url);
+      updateSheetsStatusUI();
+      if (url) {
+        showToast('URL do Google Sheets salva! Sincronizando...', 'success');
+        syncFromGoogleSheets(true);
+      } else {
+        showToast('Conexão com Google Sheets removida.', 'info');
       }
-      localStorage.setItem('checkpoint_sheets_api_url', url);
-      showToast('URL salva! Sincronizando com Google Sheets...', 'success');
-      syncFromGoogleSheets(true);
     }
 
     async function syncFromGoogleSheets(notify = false) {
-      const apiUrl = getSheetsApiUrl();
-      if (!apiUrl) {
-        updateSheetsStatusBadge('local');
-        return;
-      }
-
-      updateSheetsStatusBadge('syncing');
+      const url = getSheetsApiUrl();
+      if (!url) return;
       try {
-        const res = await fetch(apiUrl, { method: 'GET' });
+        const res = await fetch(url);
         const data = await res.json();
-
-        if (data && Array.isArray(data.projects)) {
-          if (data.projects.length > 0) {
-            projects = data.projects.map(p => ({
-              id: String(p.id || Date.now()),
-              title: String(p.title || 'Sem título'),
-              category: ['Landing Page', 'Sites', 'Cardápios Online'].includes(p.category) ? p.category : 'Sites',
-              url: String(p.url || ''),
-              cover: String(p.cover || ''),
-              techs: String(p.techs || ''),
-              description: String(p.description || '')
-            }));
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
-            renderProjects();
-            renderAdminList();
-          } else if (projects.length > 0) {
-            // Se a planilha estiver vazia, envia os projetos iniciais automaticamente
-            await pushActionToGoogleSheets({ action: 'syncAll', projects });
-          }
-          updateSheetsStatusBadge('connected');
-          if (notify) showToast('Portfólio sincronizado com Google Sheets!', 'success');
+        if (data && Array.isArray(data.projects) && data.projects.length > 0) {
+          projects = ensureDoceriaPresent(data.projects);
+          saveLocalProjects();
+          renderProjects();
+          renderAdminProjectsList();
+          if (notify) showToast('Projetos sincronizados com o Google Sheets!', 'success');
+        } else if (notify) {
+          await pushToGoogleSheets({ action: 'syncAll', projects });
+          showToast('Planilha inicializada com os projetos atuais!', 'success');
         }
       } catch (err) {
-        updateSheetsStatusBadge('error');
-        if (notify) showToast('Não foi possível ler a planilha. Verifique a permissão "Qualquer pessoa".', 'error');
+        if (notify) showToast('Não foi possível conectar à planilha. Verifique a URL.', 'error');
       }
     }
 
-    async function pushActionToGoogleSheets(payload) {
-      const apiUrl = getSheetsApiUrl();
-      if (!apiUrl) return false;
-
-      const sanitizeProjectForSheet = (proj) => {
-        if (!proj) return proj;
-        const safeCover = (proj.cover && proj.cover.length > 48000) ? '' : (proj.cover || '');
-        if (proj.cover && proj.cover.length > 48000) {
-          showToast('Aviso: imagem muito pesada para célula da planilha. Prefira link externo ou imagem menor.', 'warning');
-        }
-        return { ...proj, cover: safeCover };
-      };
-
-      const cleanPayload = { ...payload };
-      if (cleanPayload.project) cleanPayload.project = sanitizeProjectForSheet(cleanPayload.project);
-      if (Array.isArray(cleanPayload.projects)) {
-        cleanPayload.projects = cleanPayload.projects.map(sanitizeProjectForSheet);
-      }
-
-      updateSheetsStatusBadge('syncing', 'GRAVANDO NA PLANILHA...');
+    async function pushToGoogleSheets(payload) {
+      const url = getSheetsApiUrl();
+      if (!url) return;
       try {
-        await fetch(apiUrl, {
+        await fetch(url, {
           method: 'POST',
           mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(cleanPayload)
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
         });
-        updateSheetsStatusBadge('connected', 'SALVO NO GOOGLE SHEETS');
-        return true;
-      } catch (e) {
-        updateSheetsStatusBadge('error');
-        return false;
+      } catch (err) {
+        console.warn('Erro ao enviar para o Google Sheets:', err);
       }
     }
 
-    // =========================================================================
-    // CARREGAMENTO E RENDERIZAÇÃO DOS PROJETOS
-    // =========================================================================
+    function ensureDoceriaPresent(list) {
+      let found = false;
+      const updated = list.map((p) => {
+        if (p.id === 'doce-amor-doceria' || (p.url && (p.url.includes('doce-amor-six.vercel.app') || p.url.includes('doce-amor-site-ein24z37o-ttavar95s-projects.vercel.app')))) {
+          found = true;
+          const usePresetCover = !p.cover || p.cover.includes('unsplash.com') || p.cover === 'preset:doceria-hero';
+          return {
+            ...p,
+            url: DOCERIA_FEATURED_PROJECT.url,
+            cover: usePresetCover ? 'preset:doceria-hero' : p.cover
+          };
+        }
+        return p;
+      });
+      if (!found) {
+        return [{ ...DOCERIA_FEATURED_PROJECT }, ...updated];
+      }
+      return updated;
+    }
+
+    function saveLocalProjects() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PROJECTS, JSON.stringify(projects));
+      } catch (e) {
+        console.warn('Falha ao salvar no localStorage:', e);
+      }
+    }
+
     function loadProjects() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        projects = saved ? JSON.parse(saved) : [...DEFAULT_PROJECTS];
+        const raw = localStorage.getItem(STORAGE_KEY_PROJECTS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          projects = Array.isArray(parsed) && parsed.length > 0
+            ? ensureDoceriaPresent(parsed)
+            : [...DEFAULT_PROJECTS];
+        } else {
+          projects = [...DEFAULT_PROJECTS];
+        }
       } catch (e) {
         projects = [...DEFAULT_PROJECTS];
       }
-
-      const apiUrl = getSheetsApiUrl();
-      const input = document.getElementById('sheets-api-url');
-      if (input && apiUrl) input.value = apiUrl;
-
+      saveLocalProjects();
+      updateSheetsStatusUI();
       renderProjects();
-      renderAdminList();
-
-      if (apiUrl) {
+      if (getSheetsApiUrl()) {
         syncFromGoogleSheets(false);
-      } else {
-        updateSheetsStatusBadge('local');
       }
     }
 
-    function saveProjectsLocal() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
-    }
-
+    // =========================================================================
+    // FILTROS E RENDERIZAÇÃO DA VITRINE DE PROJETOS
+    // =========================================================================
     function setFilter(category) {
       currentFilter = category;
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        const isActive = btn.dataset.cat === category;
-        btn.className = isActive
-          ? 'filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-cyan-400 text-navy-950 shadow-neon transition-all'
-          : 'filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-navy-800/80 text-slate-300 border border-slate-700 hover:border-cyan-400/40 transition-all';
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-cat') === category;
+        if (isActive) {
+          btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-cyan-400 text-navy-950 shadow-neon transition-all';
+        } else {
+          btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-navy-800/80 text-slate-300 border border-slate-700 hover:border-cyan-400/40 transition-all';
+        }
       });
       renderProjects();
+      setTimeout(() => {
+        if (typeof ensureBotNotOverlapping === 'function') ensureBotNotOverlapping();
+      }, 100);
     }
 
     function renderProjects() {
       const grid = document.getElementById('projects-grid');
       const emptyState = document.getElementById('empty-state');
+      if (!grid) return;
+
       const filtered = currentFilter === 'Todos'
         ? projects
-        : projects.filter(p => p.category === currentFilter);
+        : projects.filter((p) => p.category === currentFilter);
 
       if (filtered.length === 0) {
         grid.innerHTML = '';
-        emptyState.classList.remove('hidden');
+        if (emptyState) emptyState.classList.remove('hidden');
         return;
       }
 
-      emptyState.classList.add('hidden');
-      grid.innerHTML = filtered.map(proj => {
-        const coverSrc = proj.cover && proj.cover.trim()
-          ? proj.cover.trim()
-          : generateFallbackCover(proj.title, proj.category);
+      if (emptyState) emptyState.classList.add('hidden');
 
-        const techBadges = (proj.techs || '')
+      grid.innerHTML = filtered.map((proj) => {
+        const techsList = (proj.techs || '')
           .split(',')
-          .map(t => t.trim())
-          .filter(Boolean)
-          .map(t => `<span class="px-2.5 py-1 rounded-md bg-navy-950/90 border border-cyan-500/20 text-cyan-200 font-mono text-[11px]">${t}</span>`)
-          .join('');
+          .map((t) => t.trim())
+          .filter(Boolean);
 
-        return `
-          <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group">
-            <div>
-              <!-- Moldura Superior estilo Navegador -->
-              <div class="px-3.5 py-2 bg-navy-950/95 border-b border-cyan-500/15 flex items-center justify-between">
+        let coverHtml = '';
+        if (proj.cover === 'preset:doceria-hero') {
+          coverHtml = `
+            <div class="w-full h-full bg-[#fdf6f5] text-[#4a1c17] flex flex-col justify-between overflow-hidden select-none group-hover:scale-105 transition-transform duration-500">
+              <!-- Barra de aviso bordô -->
+              <div class="bg-[#7b241c] text-white text-[6.5px] font-medium text-center py-1 px-2 truncate">
+                Importante: Para confirmarmos a encomenda, solicitamos sinal de 50% via Pix.
+              </div>
+              <!-- Mini Navbar -->
+              <div class="px-3.5 py-1.5 bg-white/85 border-b border-[#f3e5e3] flex items-center justify-between">
                 <div class="flex items-center gap-1.5">
-                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                  <div class="w-4 h-4 rounded-full border border-[#7b241c]/50 flex items-center justify-center text-[6px] font-bold text-[#7b241c]">DA</div>
+                  <div class="leading-none">
+                    <div class="text-[8.5px] font-serif font-bold text-[#5c1a13]">Doce Amor</div>
+                    <div class="text-[5px] tracking-widest uppercase text-[#8c5852]">Brigadeiros Gourmet</div>
+                  </div>
                 </div>
-                <span class="font-mono text-[10px] text-cyan-300/80 uppercase tracking-wider">${proj.category}</span>
+                <div class="flex items-center gap-2 text-[6.5px] text-[#6e3b35]">
+                  <span>Início</span>
+                  <span>Cardápio</span>
+                  <span class="px-1.5 py-0.5 rounded-full bg-[#7b241c] text-white font-semibold">Minha Sacola 0</span>
+                </div>
               </div>
-
-              <!-- Imagem de Capa Única -->
-              <div class="relative aspect-[16/9] bg-navy-950 overflow-hidden border-b border-cyan-500/15">
-                <img
-                  src="${coverSrc}"
-                  alt="Capa do projeto ${proj.title}"
-                  onerror="this.src='${generateFallbackCover(proj.title, proj.category)}'"
-                  class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-
-              <!-- Conteúdo Textual -->
-              <div class="p-6">
-                <h3 class="font-display font-bold text-lg sm:text-xl text-white group-hover:text-cyan-300 transition-colors">
-                  ${proj.title}
-                </h3>
-                <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
-                  ${proj.description}
-                </p>
-                ${techBadges ? `<div class="mt-4 flex flex-wrap gap-1.5">${techBadges}</div>` : ''}
+              <!-- Hero da Doceria -->
+              <div class="px-4 py-2.5 flex-1 grid grid-cols-12 items-center gap-2">
+                <div class="col-span-7 space-y-1.5 text-left">
+                  <span class="inline-block px-1.5 py-0.5 rounded-full bg-white border border-[#ebd7d5] text-[5.5px] font-semibold text-[#5c1a13]">
+                    PEDIDO RÁPIDO DIRETO PELO WHATSAPP
+                  </span>
+                  <div class="font-serif font-extrabold text-[12px] leading-[1.15] text-[#421510]">
+                    Doces feitos com amor para <span class="italic text-[#8b2c22]">adoçar seu dia.</span>
+                  </div>
+                  <p class="text-[6.2px] leading-tight text-[#6e4742] line-clamp-2">
+                    Escolha seus brigadeiros gourmet e bolos, monte sua sacola e envie o pedido pelo WhatsApp.
+                  </p>
+                  <div class="flex items-center gap-1.5 pt-0.5">
+                    <span class="px-2 py-0.5 rounded bg-[#7b241c] text-white text-[6px] font-semibold">Explorar Cardápio ↓</span>
+                    <span class="px-2 py-0.5 rounded bg-white border border-[#e5d0ce] text-[#421510] text-[6px] font-semibold">Ver Sacola (0)</span>
+                  </div>
+                </div>
+                <div class="col-span-5 relative flex items-center justify-center">
+                  <div class="w-20 h-20 rounded-xl bg-white shadow-sm border border-[#f2e2e0] flex flex-col items-center justify-center p-1.5 text-center">
+                    <div class="w-14 h-14 rounded-full border-2 border-dotted border-[#7b241c] flex flex-col items-center justify-center">
+                      <span class="text-[4.5px] uppercase tracking-wider text-[#7b241c]">Brigadeiros Gourmet</span>
+                      <span class="font-serif italic font-bold text-[10px] leading-none text-[#7b241c]">Doce</span>
+                      <span class="font-serif italic font-bold text-[10px] leading-none text-[#7b241c]">Amor</span>
+                    </div>
+                  </div>
+                  <div class="absolute -bottom-1 left-0 px-1.5 py-0.5 rounded bg-white shadow border border-emerald-200 text-[5.2px] font-semibold text-emerald-800">
+                    Checkout direto no WhatsApp
+                  </div>
+                </div>
               </div>
             </div>
+          `;
+        } else if (proj.cover) {
+          coverHtml = `<img src="${escapeHtml(proj.cover)}" alt="${escapeHtml(proj.title)}" onerror="this.onerror=null;this.src='https://placehold.co/800x480/0a1836/00f0ff?text=${encodeURIComponent(proj.title)}';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />`;
+        } else {
+          coverHtml = `<div class="w-full h-full bg-gradient-to-br from-navy-800 via-navy-900 to-navy-950 flex flex-col items-center justify-center p-6 text-center">
+               <i data-lucide="globe" class="w-10 h-10 text-cyan-400/70 mb-2"></i>
+               <span class="font-display font-bold text-sm text-white tracking-wider">${escapeHtml(proj.title)}</span>
+             </div>`;
+        }
 
-            <!-- Botão Único Destacado: Veja o Site Online -->
-            <div class="px-6 pb-6 pt-2">
-              <a
-                href="${proj.url}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-navy-950 font-display font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-neon hover:shadow-neon-strong transition-all flex items-center justify-center gap-2.5"
-              >
-                <i data-lucide="globe" class="w-4 h-4"></i>
-                <span>Veja o Site Online</span>
-                <i data-lucide="external-link" class="w-4 h-4"></i>
-              </a>
+        return `
+          <article class="glass-card rounded-2xl overflow-hidden flex flex-col group">
+            <div class="relative h-52 overflow-hidden border-b border-cyan-500/15 bg-navy-950">
+              ${coverHtml}
+              <div class="absolute inset-0 bg-gradient-to-t from-navy-950/65 via-transparent to-transparent pointer-events-none"></div>
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-navy-950/85 backdrop-blur-md border border-cyan-400/35 text-[11px] font-mono text-cyan-300">
+                ${escapeHtml(proj.category)}
+              </span>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+              <div>
+                <h3 class="font-display font-bold text-lg text-white group-hover:text-cyan-300 transition-colors">
+                  ${escapeHtml(proj.title)}
+                </h3>
+                <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
+                  ${escapeHtml(proj.description)}
+                </p>
+
+                ${techsList.length ? `
+                  <div class="mt-4 flex flex-wrap gap-1.5">
+                    ${techsList.map((t) => `<span class="px-2.5 py-0.5 rounded-md bg-navy-800/90 border border-slate-700/80 text-[11px] font-mono text-slate-300">${escapeHtml(t)}</span>`).join('')}
+                  </div>
+                ` : ''}
+              </div>
+
+              <div class="pt-2">
+                <a href="${escapeHtml(proj.url)}" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-navy-950 font-display font-bold text-xs tracking-wider uppercase shadow-neon transition-all flex items-center justify-center gap-2">
+                  <span>Veja o Site Online</span>
+                  <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+              </div>
             </div>
           </article>
         `;
@@ -1023,41 +1089,42 @@ function doPost(e) {
     }
 
     // =========================================================================
-    // CONTROLE DO PAINEL ADMINISTRATIVO (LOGIN, CRUD E UPLOAD DE CAPA)
+    // PAINEL ADMINISTRATIVO (AUTENTICAÇÃO + CRUD)
     // =========================================================================
     function openAdminModal() {
       const modal = document.getElementById('admin-modal');
+      if (!modal) return;
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-
-      if (isAdminAuthenticated) {
-        document.getElementById('admin-login-view').classList.add('hidden');
-        document.getElementById('admin-dashboard-view').classList.remove('hidden');
-        renderAdminList();
-      } else {
-        document.getElementById('admin-login-view').classList.remove('hidden');
-        document.getElementById('admin-dashboard-view').classList.add('hidden');
-        setTimeout(() => document.getElementById('admin-password-input').focus(), 100);
-      }
       if (window.lucide) lucide.createIcons();
+      setTimeout(() => {
+        if (typeof ensureBotNotOverlapping === 'function') ensureBotNotOverlapping();
+      }, 100);
     }
 
     function closeAdminModal() {
       const modal = document.getElementById('admin-modal');
+      if (!modal) return;
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      setTimeout(() => {
+        if (typeof ensureBotNotOverlapping === 'function') ensureBotNotOverlapping();
+      }, 100);
     }
 
     function handleAdminLogin(e) {
       e.preventDefault();
       const input = document.getElementById('admin-password-input');
+      if (!input) return;
+
       if (input.value === ADMIN_PASSWORD) {
-        isAdminAuthenticated = true;
-        input.value = '';
         document.getElementById('admin-login-view').classList.add('hidden');
         document.getElementById('admin-dashboard-view').classList.remove('hidden');
-        renderAdminList();
-        showToast('Acesso liberado! Bem-vindo ao Painel Admin.', 'success');
+        input.value = '';
+        updateSheetsStatusUI();
+        renderAdminProjectsList();
+        if (window.lucide) lucide.createIcons();
+        showToast('Painel Administrativo desbloqueado!', 'success');
       } else {
         showToast('Senha incorreta. Tente novamente.', 'error');
         input.value = '';
@@ -1065,9 +1132,39 @@ function doPost(e) {
       }
     }
 
+    function toggleAppsScriptHelp() {
+      const box = document.getElementById('apps-script-help-box');
+      if (box) box.classList.toggle('hidden');
+    }
+
+    function copyAppsScriptCode() {
+      const pre = document.getElementById('apps-script-source');
+      if (!pre) return;
+      const textarea = document.createElement('textarea');
+      textarea.value = pre.textContent;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      showToast('Código Apps Script copiado!', 'success');
+    }
+
+    function handleCoverFileUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const dataUrl = evt.target.result;
+        document.getElementById('proj-cover').value = dataUrl;
+        updateCoverPreview(dataUrl);
+      };
+      reader.readAsDataURL(file);
+    }
+
     function updateCoverPreview(url) {
       const box = document.getElementById('cover-preview-box');
       const img = document.getElementById('cover-preview-img');
+      if (!box || !img) return;
       if (url && url.trim()) {
         img.src = url.trim();
         box.classList.remove('hidden');
@@ -1076,40 +1173,9 @@ function doPost(e) {
       }
     }
 
-    // Redimensiona a imagem enviada do dispositivo para caber com folga no limite de célula do Google Sheets (< 45KB)
-    function handleCoverFileUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement('canvas');
-          const maxWidth = 720;
-          const scale = img.width > maxWidth ? (maxWidth / img.width) : 1;
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-          let compressed = canvas.toDataURL('image/jpeg', 0.68);
-          if (compressed.length > 45000) {
-            compressed = canvas.toDataURL('image/jpeg', 0.45);
-          }
-          document.getElementById('proj-cover').value = compressed;
-          updateCoverPreview(compressed);
-          showToast('Capa carregada e otimizada para a planilha!', 'success');
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    async function handleSaveProject(e) {
+    function handleSaveProject(e) {
       e.preventDefault();
-      const id = document.getElementById('proj-id').value;
+      const idInput = document.getElementById('proj-id').value;
       const title = document.getElementById('proj-title').value.trim();
       const category = document.getElementById('proj-category').value;
       const url = document.getElementById('proj-url').value.trim();
@@ -1118,34 +1184,33 @@ function doPost(e) {
       const description = document.getElementById('proj-desc').value.trim();
 
       const projectObj = {
-        id: id || ('proj-' + Date.now()),
+        id: idInput || `cp-${Date.now()}`,
         title,
         category,
         url,
-        techs,
         cover,
+        techs,
         description
       };
 
-      if (id) {
-        const idx = projects.findIndex(p => p.id === id);
-        if (idx > -1) projects[idx] = projectObj;
+      if (idInput) {
+        const idx = projects.findIndex((p) => p.id === idInput);
+        if (idx >= 0) projects[idx] = projectObj;
         showToast('Projeto atualizado com sucesso!', 'success');
       } else {
         projects.unshift(projectObj);
         showToast('Novo projeto publicado na vitrine!', 'success');
       }
 
-      saveProjectsLocal();
+      saveLocalProjects();
       renderProjects();
-      renderAdminList();
+      renderAdminProjectsList();
       resetProjectForm();
-
-      await pushActionToGoogleSheets({ action: 'upsert', project: projectObj });
+      pushToGoogleSheets({ action: 'upsert', project: projectObj });
     }
 
     function editProject(id) {
-      const proj = projects.find(p => p.id === id);
+      const proj = projects.find((p) => p.id === id);
       if (!proj) return;
 
       document.getElementById('proj-id').value = proj.id;
@@ -1157,59 +1222,58 @@ function doPost(e) {
       document.getElementById('proj-desc').value = proj.description;
 
       updateCoverPreview(proj.cover || '');
-      document.getElementById('form-mode-title').textContent = '✎ Editando Projeto: ' + proj.title;
+      document.getElementById('form-mode-title').textContent = `✎ Editando: ${proj.title}`;
       document.getElementById('cancel-edit-btn').classList.remove('hidden');
-      document.getElementById('admin-dashboard-view').scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    async function deleteProject(id) {
-      projects = projects.filter(p => p.id !== id);
-      saveProjectsLocal();
-      renderProjects();
-      renderAdminList();
-      showToast('Projeto removido da vitrine.', 'warning');
-
-      await pushActionToGoogleSheets({ action: 'delete', id });
     }
 
     function resetProjectForm() {
-      document.getElementById('project-form').reset();
+      const form = document.getElementById('project-form');
+      if (form) form.reset();
       document.getElementById('proj-id').value = '';
-      document.getElementById('cover-preview-box').classList.add('hidden');
       document.getElementById('form-mode-title').textContent = '+ Cadastrar Novo Projeto';
       document.getElementById('cancel-edit-btn').classList.add('hidden');
+      updateCoverPreview('');
     }
 
-    async function resetToDefaultProjects() {
-      projects = [...DEFAULT_PROJECTS];
-      saveProjectsLocal();
+    function deleteProject(id) {
+      projects = projects.filter((p) => p.id !== id);
+      saveLocalProjects();
       renderProjects();
-      renderAdminList();
-      showToast('Projetos padrão restaurados!', 'info');
-      await pushActionToGoogleSheets({ action: 'syncAll', projects });
+      renderAdminProjectsList();
+      pushToGoogleSheets({ action: 'delete', id });
+      showToast('Projeto removido da vitrine.', 'info');
     }
 
-    function renderAdminList() {
+    function resetToDefaultProjects() {
+      projects = [...DEFAULT_PROJECTS];
+      saveLocalProjects();
+      renderProjects();
+      renderAdminProjectsList();
+      pushToGoogleSheets({ action: 'syncAll', projects });
+      showToast('Projetos padrão restaurados.', 'success');
+    }
+
+    function renderAdminProjectsList() {
       const list = document.getElementById('admin-projects-list');
       const countEl = document.getElementById('admin-count');
+      if (countEl) countEl.textContent = projects.length;
       if (!list) return;
 
-      countEl.textContent = projects.length;
-      list.innerHTML = projects.map(p => `
+      list.innerHTML = projects.map((p) => `
         <div class="p-3.5 rounded-xl bg-navy-950/90 border border-slate-800 flex items-center justify-between gap-3">
           <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <span class="font-display font-bold text-sm text-white truncate">${p.title}</span>
-              <span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-mono text-[10px] shrink-0">${p.category}</span>
+              <span class="font-display font-bold text-xs sm:text-sm text-white truncate">${escapeHtml(p.title)}</span>
+              <span class="px-2 py-0.5 rounded bg-navy-800 text-[10px] font-mono text-cyan-300 shrink-0">${escapeHtml(p.category)}</span>
             </div>
-            <p class="text-xs font-mono text-slate-400 truncate mt-0.5">${p.url}</p>
+            <p class="text-[11px] font-mono text-slate-400 truncate mt-0.5">${escapeHtml(p.url)}</p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="editProject('${p.id}')" class="p-2 rounded-lg bg-navy-800 hover:bg-cyan-500/20 text-cyan-300 border border-slate-700 transition-colors" title="Editar">
-              <i data-lucide="pencil" class="w-4 h-4"></i>
+            <button type="button" onclick="editProject('${escapeHtml(p.id)}')" class="p-2 rounded-lg bg-navy-800 hover:bg-cyan-500/20 text-cyan-300 transition-colors" title="Editar">
+              <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
             </button>
-            <button type="button" onclick="deleteProject('${p.id}')" class="p-2 rounded-lg bg-navy-800 hover:bg-rose-500/20 text-rose-400 border border-slate-700 transition-colors" title="Excluir">
-              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            <button type="button" onclick="deleteProject('${escapeHtml(p.id)}')" class="p-2 rounded-lg bg-navy-800 hover:bg-rose-500/20 text-rose-400 transition-colors" title="Excluir">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
             </button>
           </div>
         </div>
@@ -1219,95 +1283,221 @@ function doPost(e) {
     }
 
     // =========================================================================
-    // EFEITOS VISUAIS (PARTÍCULAS FUTURISTAS E DIGITAÇÃO)
+    // ROBÔ INTERATIVO AUTÔNOMO (CP-BOT: DETECÇÃO DE ÁREAS LIVRES SEM SOBREPOR)
     // =========================================================================
-    function startTypingEffect() {
-      const phrases = [
-        'Sites modernos e rápidos para destacar sua marca.',
-        'Cardápios e catálogos digitais prontos para vender.',
-        'Soluções inteligentes criadas para empreendedores.'
+    let botRoaming = true;
+    let botRoamInterval = null;
+    let isBotDragging = false;
+
+    function getOccupiedRects() {
+      const selectors = [
+        'header',
+        'footer',
+        'h1', 'h2', 'h3', 'h4',
+        'p',
+        'a',
+        'button',
+        'article.glass-card',
+        '#category-filters',
+        '#empty-state',
+        '#admin-modal > div'
       ];
-      let pIndex = 0;
-      let cIndex = 0;
-      let deleting = false;
-      const el = document.getElementById('typing-text');
+      const rects = [];
+      const pad = 16;
 
-      function tick() {
-        const current = phrases[pIndex];
-        if (!deleting) {
-          el.textContent = current.slice(0, ++cIndex);
-          if (cIndex === current.length) {
-            deleting = true;
-            setTimeout(tick, 2200);
-            return;
-          }
-          setTimeout(tick, 42);
-        } else {
-          el.textContent = current.slice(0, --cIndex);
-          if (cIndex === 0) {
-            deleting = false;
-            pIndex = (pIndex + 1) % phrases.length;
-          }
-          setTimeout(tick, 24);
-        }
-      }
-      tick();
+      document.querySelectorAll(selectors.join(',')).forEach((el) => {
+        if (el.closest('#cp-bot-wrapper')) return;
+        const style = window.getComputedStyle(el);
+        if (style.display === 'none' || style.visibility === 'hidden' || parseFloat(style.opacity) === 0) return;
+
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) return;
+        if (r.bottom < -20 || r.top > window.innerHeight + 20) return;
+
+        rects.push({
+          left: r.left - pad,
+          top: r.top - pad,
+          right: r.right + pad,
+          bottom: r.bottom + pad
+        });
+      });
+
+      return rects;
     }
 
-    function initParticles() {
-      const canvas = document.getElementById('particle-canvas');
-      const ctx = canvas.getContext('2d');
-      let w, h, particles;
+    function isSpotFree(x, y, botW, botH, occupiedRects) {
+      const candidate = {
+        left: x,
+        top: y,
+        right: x + botW,
+        bottom: y + botH
+      };
 
-      function resize() {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
-        const count = Math.min(55, Math.floor((w * h) / 24000));
-        particles = Array.from({ length: count }, () => ({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.45,
-          vy: (Math.random() - 0.5) * 0.45,
-          r: Math.random() * 1.8 + 0.8
-        }));
+      for (const box of occupiedRects) {
+        const overlaps = !(
+          candidate.right <= box.left ||
+          candidate.left >= box.right ||
+          candidate.bottom <= box.top ||
+          candidate.top >= box.bottom
+        );
+        if (overlaps) return false;
       }
-
-      function draw() {
-        ctx.clearRect(0, 0, w, h);
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.x < 0 || p.x > w) p.vx *= -1;
-          if (p.y < 0 || p.y > h) p.vy *= -1;
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(0, 240, 255, 0.55)';
-          ctx.fill();
-
-          for (let j = i + 1; j < particles.length; j++) {
-            const p2 = particles[j];
-            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-            if (dist < 135) {
-              ctx.beginPath();
-              ctx.moveTo(p.x, p.y);
-              ctx.lineTo(p2.x, p2.y);
-              ctx.strokeStyle = `rgba(0, 240, 255, ${0.14 * (1 - dist / 135)})`;
-              ctx.lineWidth = 0.8;
-              ctx.stroke();
-            }
-          }
-        }
-        requestAnimationFrame(draw);
-      }
-
-      window.addEventListener('resize', resize);
-      resize();
-      draw();
+      return true;
     }
 
-    // Atualiza automaticamente quando o usuário volta para a aba do navegador
+    function findBestFreeSpot(botW, botH) {
+      const occupiedRects = getOccupiedRects();
+      const margin = 14;
+      const minX = margin;
+      const maxX = Math.max(margin, window.innerWidth - botW - margin);
+      const minY = 88;
+      const maxY = Math.max(minY, window.innerHeight - botH - margin);
+
+      const freeSpots = [];
+      const stepX = 36;
+      const stepY = 36;
+
+      for (let y = minY; y <= maxY; y += stepY) {
+        for (let x = minX; x <= maxX; x += stepX) {
+          if (isSpotFree(x, y, botW, botH, occupiedRects)) {
+            freeSpots.push({ x, y });
+          }
+        }
+      }
+
+      if (freeSpots.length > 0) {
+        return freeSpots[Math.floor(Math.random() * freeSpots.length)];
+      }
+
+      const safeCorners = [
+        { x: window.innerWidth - botW - 10, y: window.innerHeight - botH - 10 },
+        { x: 10, y: window.innerHeight - botH - 10 },
+        { x: window.innerWidth - botW - 10, y: 92 },
+        { x: 10, y: 92 }
+      ];
+      return safeCorners[Math.floor(Math.random() * safeCorners.length)];
+    }
+
+    function moveBotToRandomSpot() {
+      if (!botRoaming || isBotDragging) return;
+      const wrapper = document.getElementById('cp-bot-wrapper');
+      if (!wrapper) return;
+
+      const botW = wrapper.offsetWidth || 80;
+      const botH = wrapper.offsetHeight || 96;
+      const spot = findBestFreeSpot(botW, botH);
+
+      wrapper.style.right = 'auto';
+      wrapper.style.bottom = 'auto';
+      wrapper.style.left = `${spot.x}px`;
+      wrapper.style.top = `${spot.y}px`;
+    }
+
+    function ensureBotNotOverlapping() {
+      if (isBotDragging) return;
+      const wrapper = document.getElementById('cp-bot-wrapper');
+      if (!wrapper) return;
+      const rect = wrapper.getBoundingClientRect();
+      const occupied = getOccupiedRects();
+      if (!isSpotFree(rect.left, rect.top, rect.width, rect.height, occupied)) {
+        const spot = findBestFreeSpot(rect.width || 80, rect.height || 96);
+        wrapper.style.right = 'auto';
+        wrapper.style.bottom = 'auto';
+        wrapper.style.left = `${spot.x}px`;
+        wrapper.style.top = `${spot.y}px`;
+      }
+    }
+
+    function handleBotClick() {
+      const avatar = document.getElementById('cp-bot-avatar');
+      if (avatar) {
+        avatar.style.transition = 'transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1)';
+        avatar.style.transform = 'scale(1.2) rotate(360deg)';
+        setTimeout(() => {
+          avatar.style.transform = 'scale(1) rotate(0deg)';
+        }, 460);
+      }
+      if (botRoaming) {
+        setTimeout(moveBotToRandomSpot, 350);
+      }
+    }
+
+    function toggleBotRoam(e) {
+      e.stopPropagation();
+      botRoaming = !botRoaming;
+      const btn = document.getElementById('cp-bot-pin-btn');
+      if (botRoaming) {
+        if (btn) btn.classList.remove('bg-cyan-400', 'text-navy-950');
+        moveBotToRandomSpot();
+      } else {
+        if (btn) btn.classList.add('bg-cyan-400', 'text-navy-950');
+      }
+    }
+
+    function initInteractiveBot() {
+      const wrapper = document.getElementById('cp-bot-wrapper');
+      const eyes = document.getElementById('cp-bot-eyes');
+      if (!wrapper) return;
+
+      window.addEventListener('mousemove', (e) => {
+        if (!eyes) return;
+        const rect = wrapper.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        const dx = Math.max(-4, Math.min(4, (e.clientX - centerX) / 60));
+        const dy = Math.max(-3, Math.min(3, (e.clientY - centerY) / 60));
+        eyes.style.transform = `translate(${dx}px, ${dy}px)`;
+      });
+
+      let offsetX = 0;
+      let offsetY = 0;
+
+      wrapper.addEventListener('mousedown', (e) => {
+        if (e.target.tagName === 'BUTTON' || e.target.closest('button')) return;
+        isBotDragging = true;
+        wrapper.style.transition = 'none';
+        const rect = wrapper.getBoundingClientRect();
+        offsetX = e.clientX - rect.left;
+        offsetY = e.clientY - rect.top;
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isBotDragging) return;
+        const x = Math.max(8, Math.min(window.innerWidth - wrapper.offsetWidth - 8, e.clientX - offsetX));
+        const y = Math.max(8, Math.min(window.innerHeight - wrapper.offsetHeight - 8, e.clientY - offsetY));
+        wrapper.style.right = 'auto';
+        wrapper.style.bottom = 'auto';
+        wrapper.style.left = `${x}px`;
+        wrapper.style.top = `${y}px`;
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (!isBotDragging) return;
+        isBotDragging = false;
+        wrapper.style.transition = 'all 2200ms ease-in-out';
+      });
+
+      let scrollCheckTimeout = null;
+      window.addEventListener('scroll', () => {
+        clearTimeout(scrollCheckTimeout);
+        scrollCheckTimeout = setTimeout(() => {
+          if (botRoaming) ensureBotNotOverlapping();
+        }, 180);
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        if (botRoaming) ensureBotNotOverlapping();
+      });
+
+      moveBotToRandomSpot();
+
+      botRoamInterval = setInterval(() => {
+        if (botRoaming && !isBotDragging) {
+          moveBotToRandomSpot();
+        }
+      }, 4500);
+    }
+
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible' && getSheetsApiUrl()) {
         syncFromGoogleSheets(false);
@@ -1320,6 +1510,7 @@ function doPost(e) {
       initParticles();
       startTypingEffect();
       loadProjects();
+      initInteractiveBot();
     };
   </script>
 </body>
